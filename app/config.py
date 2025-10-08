@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 
 
-RECIPIENTS = ["mi.sta160@gmail.com"]
+RECIPIENTS = ["mi.sta160@gmail.com", "z.stanek@susjk.cz", "zbynekstanek@seznam.cz"]
 PRICES_FILE_PATH = Path("prices.txt")
 
 

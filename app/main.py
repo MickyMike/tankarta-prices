@@ -2,7 +2,7 @@ import logging
 
 from config import RECIPIENTS, PRICES_FILE_PATH
 from send_mail import send_mail
-from scraper import get_new_prices, get_tank_ono_prices
+from scraper import get_new_prices, get_tank_ono_prices, get_tankarta_transactions
 
 log = logging.getLogger("main")
 logging.basicConfig(
@@ -35,6 +35,8 @@ def main() -> None:
     with open(PRICES_FILE_PATH, "w") as f:
         f.write(new_prices)
 
+    last_month_spending_after_discount, last_month_discount, last_month_spending = get_tankarta_transactions()
+
     body = f"""
 Nové ceny:
 
@@ -56,6 +58,13 @@ Pro porovnání, Tank ONO prodává aktuálně za tolik:
 """
     except Exception:
         log.exception("Getting Tank ONO prices fail with:")
+
+    body += f"""
+Minulý měsíc vás stál:
+{round(last_month_spending_after_discount)} Kč  
+
+Celkově jste zaplatili {round(last_month_spending)} Kč, z toho byla sleva {round(last_month_discount)} Kč 
+"""
 
     send_mail(
         recipients=RECIPIENTS,
